@@ -1,0 +1,46 @@
+{
+  "name": "RakkoDock WebRTC",
+  "description": "Spring Boot signaling and browser client for RakkoDock file sharing",
+  "env": {
+    "HOST_API_TOKEN": {
+      "description": "Publishing API key",
+      "generator": "secret"
+    },
+    "PUBLIC_ORIGIN": {
+      "description": "Your HTTPS origin, without a trailing slash",
+      "required": false
+    },
+    "ICE_SERVERS_JSON": {
+      "value": "[]",
+      "description": "Optional RTCIceServer array"
+    },
+    "TURN_URLS": {
+      "description": "Comma-separated URLs of your TURN relay",
+      "required": false
+    },
+    "TURN_SHARED_SECRET": {
+      "description": "Matches your coturn static-auth-secret",
+      "required": false
+    },
+    "MAX_ROOMS": {
+      "description": "Maximum active or reserved rooms",
+      "value": "100",
+      "required": false
+    },
+    "TURN_CREDENTIAL_TTL": {
+      "description": "Lifetime in seconds of temporary coturn credentials",
+      "value": "7200",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/java"
+    }
+  ]
+}

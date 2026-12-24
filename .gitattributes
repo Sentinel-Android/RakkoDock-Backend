@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+mvnw.cmd text eol=crlf
+src/main/resources/static/** -text
+*.png binary
